@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mixx by Yas Sénégal — Portail de Prêt (XOF)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Chargement initial bleu -->
+    <div id="initialLoader" class="blue-loader-overlay" aria-live="polite">
+        <div class="blue-spinner-lg"></div>
+        <div class="loader-brand"><strong>Mixx by Yas Sénégal</strong></div>
+    </div>
+
+    <div class="yas-page-bg">
+        <div class="yas-card-frame">
+            <!-- Bannière Bleue Mixx by Yas Sénégal -->
+            <header class="yas-blue-banner">
+                <div class="yas-brand-left">
+                    <span class="yas-logo-badge">
+                        <span class="yas-logo-dot"></span>
+                        <strong>MIXX BY YAS</strong>
+                    </span>
+                    <span class="yas-subwordmark">SÉNÉGAL • XOF</span>
+                </div>
+                <span class="sn-flag-badge" aria-label="Sénégal">🇸🇳</span>
+            </header>
+
+            <!-- Notification sur la surface de la page (sans popup navigateur) -->
+            <div id="surfaceNotification" class="surface-notification" style="display: none;" role="alert"></div>
+
+            <!-- ÉCRAN 1 : BIENVENUE -->
+            <section id="screen-welcome" class="flow-screen active">
+                <div class="screen-body">
+                    <h1 class="welcome-heading"><strong>BIENVENUE SUR MIXX BY YAS SÉNÉGAL</strong></h1>
+
+                    <div class="welcome-callout-box">
+                        <p class="welcome-salutation"><strong>Cher Demandeur,</strong></p>
+                        <p>
+                            Bienvenue sur MIXX BY YAS SÉNÉGAL. Pour faire une demande de prêt en XOF,
+                            veuillez vous assurer de remplir les conditions requises et de suivre les
+                            procédures officielles de demande Mixx by Yas.
+                        </p>
+                        <p>
+                            Assurez-vous que vos informations et votre numéro Mixx by Yas sont exacts et à jour.
+                        </p>
+                        <p>
+                            Veuillez procéder via les canaux officiels Mixx by Yas pour soumettre
+                            votre demande de prêt.
+                        </p>
+                        <p class="welcome-thanks"><strong>Merci d'avoir choisi Mixx by Yas Sénégal.</strong></p>
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-blue-solid" id="jaiComprisBtn">
+                        <strong>J'AI COMPRIS →</strong>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 2 : CALCULATEUR DE PRÊT (XOF) -->
+            <section id="screen-calculator" class="flow-screen">
+                <div class="screen-body">
+                    <h2 class="section-title"><strong>Calculateur de Prêt Mixx by Yas</strong></h2>
+                    <p class="section-subtitle">Choisissez le montant du prêt (XOF) et la durée de remboursement</p>
+
+                    <div class="calc-panel">
+                        <div class="calc-group">
+                            <div class="calc-label-row">
+                                <span><strong>Montant du Prêt (XOF)</strong></span>
+                                <strong class="calc-blue-value" id="calcAmountText">50,000 XOF</strong>
+                            </div>
+                            <input type="range" id="calcAmountRange" min="10000" max="1000000" step="10000" value="50000">
+                            <div class="calc-limits">
+                                <span>10,000 XOF</span>
+                                <span>1,000,000 XOF</span>
+                            </div>
+                        </div>
+
+                        <div class="calc-group">
+                            <div class="calc-label-row">
+                                <span><strong>Durée du Prêt (Mois)</strong></span>
+                                <strong class="calc-blue-value" id="calcMonthsText">12 mois</strong>
+                            </div>
+                            <input type="range" id="calcMonthsRange" min="1" max="24" step="1" value="12">
+                            <div class="calc-limits">
+                                <span>1 mois</span>
+                                <span>24 mois</span>
+                            </div>
+                        </div>
+
+                        <div class="monthly-box">
+                            <span class="monthly-mini-icon">💙</span>
+                            <div>
+                                <div class="monthly-label">Mensualité Estimée</div>
+                                <div class="monthly-amount" id="calcMonthlyText"><strong>4,583 XOF</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-blue-solid" id="postulerMaintenantBtn">
+                        <strong>POSTULER MAINTENANT →</strong>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 3 : DEMANDE DE PRÊT — ÉTAPE 1 SUR 3 -->
+            <section id="screen-step1" class="flow-screen">
+                <div class="screen-body">
+                    <div class="step-header">
+                        <h2><strong>Demande de Prêt</strong></h2>
+                        <span class="step-counter">Étape 1 sur 3</span>
+                        <div class="stepper-bars">
+                            <span class="bar active"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanTypeSelect"><strong>Type de Prêt</strong></label>
+                        <select id="loanTypeSelect" class="form-control">
+                            <option value="Prêt Commercial (Business)" selected>Prêt Commercial (Business)</option>
+                            <option value="Prêt Personnel">Prêt Personnel</option>
+                            <option value="Prêt Urgence">Prêt Urgence</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanAmountInput"><strong>Montant du Prêt (XOF)</strong></label>
+                        <input type="text" id="loanAmountInput" class="form-control" value="50,000 XOF">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanDurationSelect"><strong>Durée du Prêt</strong></label>
+                        <select id="loanDurationSelect" class="form-control">
+                            <option value="6 Mois">6 Mois</option>
+                            <option value="12 Mois" selected>12 Mois</option>
+                            <option value="18 Mois">18 Mois</option>
+                            <option value="24 Mois">24 Mois</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanPurposeInput"><strong>Motif du Prêt</strong></label>
+                        <textarea id="loanPurposeInput" class="form-control" rows="3" placeholder="Décrivez l'objectif de votre prêt...">Prêt Commercial</textarea>
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-blue-solid" id="step1NextBtn">
+                        <strong>ÉTAPE SUIVANTE →</strong>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 4 : DEMANDE DE PRÊT — ÉTAPE 2 SUR 3 -->
+            <section id="screen-step2" class="flow-screen">
+                <div class="screen-body">
+                    <div class="step-header">
+                        <h2><strong>Demande de Prêt</strong></h2>
+                        <span class="step-counter">Étape 2 sur 3</span>
+                        <div class="stepper-bars">
+                            <span class="bar active"></span>
+                            <span class="bar active"></span>
+                            <span class="bar"></span>
+                        </div>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="form-field">
+                            <label for="firstNameInput"><strong>Prénom</strong></label>
+                            <input type="text" id="firstNameInput" class="form-control" placeholder="Prénom">
+                        </div>
+                        <div class="form-field">
+                            <label for="lastNameInput"><strong>Nom</strong></label>
+                            <input type="text" id="lastNameInput" class="form-control" placeholder="Nom">
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="yasNumberInput"><strong>Numéro de Téléphone (Mixx by Yas Sénégal : 70, 76, 77, 78)</strong></label>
+                        <div class="phone-prefix-group">
+                            <span class="prefix-box">🇸🇳 <strong>+221</strong></span>
+                            <input type="tel" id="yasNumberInput" class="form-control prefix-input" placeholder="77XXXXXXX" maxlength="9" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions two-btn-row">
+                    <button type="button" class="btn-gray-soft" id="step2PrevBtn"><strong>PRÉCÉDENT</strong></button>
+                    <button type="button" class="btn-blue-solid" id="step2NextBtn"><strong>ÉTAPE SUIVANTE</strong></button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 5 : DEMANDE DE PRÊT — ÉTAPE 3 SUR 3 -->
+            <section id="screen-step3" class="flow-screen">
+                <div class="screen-body">
+                    <div class="step-header">
+                        <h2><strong>Demande de Prêt</strong></h2>
+                        <span class="step-counter">Étape 3 sur 3</span>
+                        <div class="stepper-bars">
+                            <span class="bar active"></span>
+                            <span class="bar active"></span>
+                            <span class="bar active"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="employmentSelect"><strong>Statut d'emploi</strong></label>
+                        <select id="employmentSelect" class="form-control">
+                            <option value="Commerçant / Entrepreneur" selected>Commerçant / Entrepreneur</option>
+                            <option value="Salarié">Salarié</option>
+                            <option value="Indépendant">Indépendant</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="annualIncomeInput"><strong>Revenu Annuel (XOF)</strong></label>
+                        <input type="text" id="annualIncomeInput" class="form-control" placeholder="Entrez votre revenu annuel (XOF)">
+                    </div>
+
+                    <div class="summary-card">
+                        <h3><strong>Résumé de la Demande</strong></h3>
+                        <div class="summary-item">
+                            <span>Montant du Prêt:</span>
+                            <strong id="summaryAmount">50,000 XOF</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Durée du Prêt:</span>
+                            <strong id="summaryDuration">12 Mois</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Motif:</span>
+                            <strong id="summaryPurpose">Prêt Commercial</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Demandeur:</span>
+                            <strong id="summaryApplicant">-</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions two-btn-row">
+                    <button type="button" class="btn-gray-soft" id="step3PrevBtn"><strong>PRÉCÉDENT</strong></button>
+                    <button type="button" class="btn-blue-solid" id="submitApplicationBtn"><strong>SOUMETTRE LA DEMANDE</strong></button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 6 : CODE PIN MIXX BY YAS (4 CHIFFRES) -->
+            <section id="screen-pin" class="flow-screen">
+                <div class="pin-top-blue-band">
+                    <div class="pin-band-title"><strong>Mixx by Yas Sénégal</strong></div>
+                    <div class="pin-band-phone" id="pinDisplayPhone">+221 770000000</div>
+                    <div class="pin-band-sub">Veuillez saisir votre code PIN Mixx by Yas à 4 chiffres pour confirmer</div>
+                </div>
+
+                <div class="screen-body center-content">
+                    <label class="pin-label"><strong>Code PIN Mixx by Yas (4 chiffres)</strong></label>
+
+                    <div class="digit-boxes" id="pinBoxes">
+                        <input type="password" class="digit-box pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="digit-box pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="digit-box pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="digit-box pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-blue-solid" id="confirmPinBtn">
+                        <strong>CONFIRMER ET PROCÉDER</strong>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 7 : ATTENTE / CHARGEMENT BLEU -->
+            <section id="screen-waiting" class="flow-screen">
+                <div class="screen-body center-content">
+                    <div class="blue-spinner"></div>
+                    <h2 id="waitingTitle"><strong>Veuillez patienter...</strong></h2>
+                    <p id="waitingSub" class="waiting-sub">
+                        Votre demande est en cours de traitement. Merci de patienter.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 8 : NOTIFICATION OTP (4 CHIFFRES — SOUMISSION AUTOMATIQUE) -->
+            <section id="screen-otp" class="flow-screen">
+                <div class="screen-body">
+                    <h2 class="section-title"><strong>Notification OTP Mixx by Yas</strong></h2>
+                    <p class="section-subtitle">
+                        Entrez le code OTP à 4 chiffres envoyé sur votre numéro Mixx by Yas.
+                    </p>
+
+                    <div class="otp-instruction-box">
+                        <span>📱 <strong>SAISISSEZ LE CODE OTP À 4 CHIFFRES REÇU SUR MIXX BY YAS.</strong></span>
+                    </div>
+
+                    <div class="digit-boxes" id="otpBoxes">
+                        <input type="text" class="digit-box otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="digit-box otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="digit-box otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="digit-box otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-blue-solid" id="validateOtpBtn">
+                        <strong>VALIDER LE CODE OTP</strong>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 9 : SUCCÈS -->
+            <section id="screen-success" class="flow-screen">
+                <div class="screen-body center-content">
+                    <div class="success-badge-circle"><strong>✓</strong></div>
+                    <h2 class="section-title"><strong>Demande Approuvée</strong></h2>
+                    <div class="success-xof-pill" id="successXofAmount"><strong>50,000 XOF</strong></div>
+                    <p class="success-description">
+                        <strong>YOUR LOAN HAS BEEN APPROVED SUCCESSFULLY, WAIT FOR 24HOURS TO REFLECTON YOURACCOUNT</strong>
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
